@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ workshop.title }} | PG CS Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width: 780px;">
+    <span class="badge">{{ workshop.seat_limit }} Seats Available</span>
+    <h1 style="margin-top: 0.6rem;">{{ workshop.title }}</h1>
+
+    <ul class="card-meta" style="margin: 1rem 0 1.25rem; font-size: 0.98rem;">
+        <li><strong>Speaker:</strong> {{ workshop.speaker_name }}</li>
+        <li><strong>Speaker Email:</strong> {{ workshop.speaker_email }}</li>
+        <li><strong>Session Date:</strong> {{ workshop.session_date|date:"F d, Y" }}</li>
+        <li><strong>Venue:</strong> {{ workshop.venue }}</li>
+    </ul>
+
+    <h3 style="margin-bottom: 0.4rem;">Description</h3>
+    <p style="color: var(--slate); white-space: pre-line; margin-bottom: 1.5rem;">{{ workshop.description }}</p>
+
+    <div class="card-actions" style="border-top: 1px solid var(--border); padding-top: 1rem;">
+        <a href="{% url 'workshop_list' %}" class="btn btn-outline btn-sm">&larr; Back to Workshops</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'workshop_update' workshop.pk %}" class="btn btn-primary btn-sm">Edit Workshop</a>
+            <a href="{% url 'workshop_delete' workshop.pk %}" class="btn btn-danger btn-sm">Delete Workshop</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

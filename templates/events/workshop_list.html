@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Workshops | PG CS Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <div>
+        <h1>Workshops &amp; Colloquia Schedule</h1>
+        <p style="color: var(--muted); font-size: 0.95rem;">
+            Showing page {{ page_obj.number }} of {{ paginator.num_pages }} ({{ paginator.count }} total workshops, 5 per page)
+        </p>
+    </div>
+    {% if user.is_authenticated %}
+        <a href="{% url 'workshop_create' %}" class="btn btn-primary">+ Create Workshop</a>
+    {% endif %}
+</div>
+
+{% if page_obj %}
+    <div class="card-grid">
+        {% for workshop in page_obj %}
+            <article class="card">
+                <div>
+                    <span class="badge">{{ workshop.seat_limit }} Seats</span>
+                    <h2 class="card-title" style="margin-top: 0.5rem;">{{ workshop.title }}</h2>
+                    <ul class="card-meta">
+                        <li><strong>Speaker:</strong> {{ workshop.speaker_name }}</li>
+                        <li><strong>Email:</strong> {{ workshop.speaker_email }}</li>
+                        <li><strong>Date:</strong> {{ workshop.session_date|date:"M d, Y" }}</li>
+                        <li><strong>Venue:</strong> {{ workshop.venue }}</li>
+                    </ul>
+                    <p class="card-desc" style="margin-top: 0.65rem;">
+                        {{ workshop.description|truncatewords:22 }}
+                    </p>
+                </div>
+                <div class="card-actions">
+                    <a href="{% url 'workshop_detail' workshop.pk %}" class="btn btn-outline btn-sm">View</a>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'workshop_update' workshop.pk %}" class="btn btn-outline btn-sm">Edit</a>
+                        <a href="{% url 'workshop_delete' workshop.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+
+    {% if paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Workshop Pagination">
+            {% if page_obj.has_previous %}
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">&laquo; Previous</a>
+            {% else %}
+                <span class="page-link disabled">&laquo; Previous</span>
+            {% endif %}
+
+            {% for num in paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <span class="page-link active" aria-current="page">{{ num }}</span>
+                {% else %}
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next &raquo;</a>
+            {% else %}
+                <span class="page-link disabled">Next &raquo;</span>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="card">
+        <p class="card-desc">No workshops found. <a href="{% url 'workshop_create' %}">Create the first workshop</a>.</p>
+    </div>
+{% endif %}
+{% endblock %}

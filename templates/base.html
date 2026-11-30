@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Workshop Portal | PG Computer Science{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="{% url 'home' %}" class="brand">
+                PG CS Dept <span>Workshop Portal</span>
+            </a>
+            <nav class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'workshop_list' %}">Workshops</a>
+                <a href="{% url 'proposal_list' %}">Proposals</a>
+                <a href="{% url 'proposal_create' %}">Submit Proposal</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'workshop_create' %}" class="nav-cta">+ Add Workshop</a>
+                    <a href="{% url 'profile' %}">Profile ({{ user.username }})</a>
+                    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-logout-btn">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'signup' %}" class="nav-cta">Sign Up</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            <div class="alerts">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            Postgraduate Department of Computer Science &middot; Campus Event &amp; Workshop Portal
+        </div>
+    </footer>
+
+    <script src="{% static 'js/validation.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

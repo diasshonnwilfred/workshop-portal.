@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Submit Workshop Proposal | PG CS Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Submit Workshop Proposal</h1>
+    <p class="form-subtitle">
+        Propose a technical workshop, research colloquium, or seminar for the Postgraduate Computer Science Department.
+    </p>
+
+    <form method="post" novalidate data-validate-workshop="true">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-error" style="margin-bottom: 1rem;">
+                {% for error in form.non_field_errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                    <span class="field-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem;">
+            <button type="submit" class="btn btn-primary">Submit Proposal</button>
+            <a href="{% url 'proposal_list' %}" class="btn btn-outline">View Submitted Proposals</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

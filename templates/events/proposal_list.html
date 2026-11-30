@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Workshop Proposals | PG CS Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <div>
+        <h1>Submitted Workshop Proposals</h1>
+        <p style="color: var(--muted); font-size: 0.95rem;">
+            {{ paginator.count }} proposal{{ paginator.count|pluralize }} submitted for departmental review.
+        </p>
+    </div>
+    <a href="{% url 'proposal_create' %}" class="btn btn-primary">+ Submit Proposal</a>
+</div>
+
+{% if page_obj %}
+    <div class="card-grid">
+        {% for proposal in page_obj %}
+            <article class="card">
+                <div>
+                    <span class="badge">{{ proposal.status }}</span>
+                    <h2 class="card-title" style="margin-top: 0.5rem;">{{ proposal.title }}</h2>
+                    <ul class="card-meta">
+                        <li><strong>Speaker:</strong> {{ proposal.speaker_name }}</li>
+                        <li><strong>Email:</strong> {{ proposal.speaker_email }}</li>
+                        <li><strong>Proposed Date:</strong> {{ proposal.session_date|date:"M d, Y" }}</li>
+                        <li><strong>Preferred Venue:</strong> {{ proposal.venue }}</li>
+                        <li><strong>Capacity:</strong> {{ proposal.seat_limit }} seats</li>
+                    </ul>
+                    <p class="card-desc" style="margin-top: 0.65rem;">
+                        {{ proposal.description|truncatewords:22 }}
+                    </p>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+
+    {% if paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Proposal Pagination">
+            {% if page_obj.has_previous %}
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">&laquo; Previous</a>
+            {% else %}
+                <span class="page-link disabled">&laquo; Previous</span>
+            {% endif %}
+
+            {% for num in paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <span class="page-link active" aria-current="page">{{ num }}</span>
+                {% else %}
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next &raquo;</a>
+            {% else %}
+                <span class="page-link disabled">Next &raquo;</span>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="card">
+        <p class="card-desc">No proposals submitted yet. <a href="{% url 'proposal_create' %}">Submit the first proposal</a>.</p>
+    </div>
+{% endif %}
+{% endblock %}

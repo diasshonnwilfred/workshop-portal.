@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up | PG CS Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width: 520px;">
+    <h1>Create Account</h1>
+    <p class="form-subtitle">Register to manage department workshops and upload your profile photo.</p>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-error" style="margin-bottom: 1rem;">
+                {% for error in form.non_field_errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <small style="color: var(--muted); display: block; margin-top: 0.2rem;">{{ field.help_text|safe }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                    <span class="field-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+    </form>
+
+    <p style="margin-top: 1rem; font-size: 0.92rem; color: var(--muted);">
+        Already have an account? <a href="{% url 'login' %}">Log in here</a>.
+    </p>
+</div>
+{% endblock %}

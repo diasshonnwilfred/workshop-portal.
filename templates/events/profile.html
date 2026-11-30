@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile | PG CS Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width: 660px;">
+    <div class="profile-box">
+        {% if profile.profile_photo %}
+            <img src="{{ profile.profile_photo.url }}" alt="{{ user.username }}'s profile photo" class="avatar">
+        {% else %}
+            <div class="avatar-placeholder">{{ user.username|slice:":1"|upper }}</div>
+        {% endif %}
+        <div>
+            <h1>{{ user.get_full_name|default:user.username }}</h1>
+            <p style="color: var(--muted);">@{{ user.username }} &middot; {{ user.email|default:"No email set" }}</p>
+            <span class="badge" style="margin-top: 0.35rem;">{{ profile.department }}</span>
+        </div>
+    </div>
+
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 1.25rem 0;">
+
+    <h2 style="margin-bottom: 0.4rem;">
+        {% if profile.profile_photo %}Replace Profile Photo{% else %}Upload Profile Photo{% endif %}
+    </h2>
+    <p class="form-subtitle">
+        Allowed formats: <strong>JPG, JPEG, PNG, WEBP</strong> &middot; Maximum size: <strong>2 MB</strong>.
+    </p>
+
+    <form method="post" enctype="multipart/form-data" novalidate data-validate-photo="true">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="{{ form.profile_photo.id_for_label }}">Select Image File</label>
+            {{ form.profile_photo }}
+            {% for error in form.profile_photo.errors %}
+                <span class="field-error">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            {% if profile.profile_photo %}Replace Photo{% else %}Upload Photo{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | PG CS Workshop Portal{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="hero-badge">Postgraduate Computer Science Department</span>
+    <h1>Campus Event, Colloquium &amp; Workshop Portal</h1>
+    <p>
+        Centralized schedule for hands-on technical workshops, research colloquia, and seminar series—replacing error-prone spreadsheets with verified speaker records and seat limits.
+    </p>
+    <div class="hero-actions">
+        <a href="{% url 'workshop_list' %}" class="btn btn-light">Browse All Workshops</a>
+        <a href="{% url 'proposal_create' %}" class="btn btn-primary">Submit Workshop Proposal</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'workshop_create' %}" class="btn btn-light">+ Create Workshop</a>
+        {% endif %}
+    </div>
+</section>
+
+<section>
+    <div class="section-header">
+        <h2>Upcoming Workshops &amp; Seminars</h2>
+        <a href="{% url 'workshop_list' %}" class="btn btn-outline btn-sm">View Full Schedule &rarr;</a>
+    </div>
+
+    {% if upcoming_workshops %}
+        <div class="card-grid">
+            {% for workshop in upcoming_workshops %}
+                <article class="card">
+                    <div>
+                        <span class="badge">{{ workshop.seat_limit }} Seats</span>
+                        <h3 class="card-title" style="margin-top: 0.5rem;">{{ workshop.title }}</h3>
+                        <ul class="card-meta">
+                            <li><strong>Speaker:</strong> {{ workshop.speaker_name }}</li>
+                            <li><strong>Date:</strong> {{ workshop.session_date|date:"M d, Y" }}</li>
+                            <li><strong>Venue:</strong> {{ workshop.venue }}</li>
+                        </ul>
+                        <p class="card-desc" style="margin-top: 0.6rem;">
+                            {{ workshop.description|truncatewords:20 }}
+                        </p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="{% url 'workshop_detail' workshop.pk %}" class="btn btn-outline btn-sm">Details</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card">
+            <p class="card-desc">
+                No upcoming workshops scheduled yet.
+                {% if user.is_authenticated %}
+                    <a href="{% url 'workshop_create' %}">Create the first workshop</a> or
+                {% endif %}
+                <a href="{% url 'proposal_create' %}">submit a workshop proposal</a>.
+            </p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

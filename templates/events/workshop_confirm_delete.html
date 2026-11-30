@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Workshop | PG CS Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Confirm Delete</h1>
+    <p class="form-subtitle">
+        Are you sure you want to permanently remove this workshop from the portal?
+    </p>
+
+    <div class="card" style="margin-bottom: 1.25rem; background-color: #fff5f5;">
+        <h2 class="card-title">{{ workshop.title }}</h2>
+        <ul class="card-meta">
+            <li><strong>Speaker:</strong> {{ workshop.speaker_name }}</li>
+            <li><strong>Date:</strong> {{ workshop.session_date|date:"M d, Y" }}</li>
+            <li><strong>Venue:</strong> {{ workshop.venue }}</li>
+        </ul>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-danger">Yes, Delete Workshop</button>
+            <a href="{% url 'workshop_detail' workshop.pk %}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
